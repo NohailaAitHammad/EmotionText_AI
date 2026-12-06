@@ -4,15 +4,16 @@ import nltk
 from nltk.corpus import stopwords
 
 def clean_text(text):
+
       text = text.lower()
 
       text  = re.sub(r'(http?://\S+@\w+)', '', text)
 
       text = re.sub(r'[^A-Za-z\s]', '', text)
 
-      stop_words = set(stopwords.words('english'))
+      # stop_words = set(stopwords.words('english'))
 
-      text = " ".join(word for word in text.split() if word not in stop_words)
+      # text = " ".join(word for word in text.split() if word not in stop_words)
       
       text = " ".join(word for word in text.split() if word)
 
@@ -27,7 +28,7 @@ def cleaning_data(df):
       df_clean = df.copy()
 
       df_clean = df_clean.drop_duplicates()
-      df_clean = df_clean.reset_index()
+      df_clean = df_clean.reset_index(drop=True)
 
       conflics = df_clean.groupby('text')['label'].nunique().reset_index(name='number_of_labels')
 
